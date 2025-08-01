@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creative Studio</title>
+  <link rel="stylesheet" href="normalize.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <hgroup>
+      <h1>Creative Studio</h1>
+      <h2>Your Imagination, Our Creation</h2>
+    </hgroup>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <h1>Welcome to Creative Studio</h1>
+        <p>Bringing your ideas to life with creativity and innovation.</p>
+        <a href="#contact" class="cta-btn">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="about-content">
+        <img src="https://images.pexels.com/photos/2608516/pexels-photo-2608516.jpeg?fit=crop&w=400&q=80" alt="Creative Studio Team">
+        <div>
+          <h2>About Us</h2>
+          <p>
+            Creative Studio is a fictional business specializing in turning imagination into visual reality. Our passionate team crafts visuals, branding, and digital experiences to help your business stand out.
+          </p>
+        </div>
+      </div>
+      <aside>
+        <p>We have over 10 years of creative industry experience!</p>
+      </aside>
+    </section>
+
+    <section id="services" class="services-section">
+      <h2>Our Services</h2>
+      <div class="services-list">
+        <div class="service-item">
+          <span class="service-icon">🎨</span>
+          <h3>Graphic Design</h3>
+          <p>Logos, business cards, and branding for your business.</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">🌐</span>
+          <h3>Web Development</h3>
+          <p>Modern, responsive websites tailored to your needs.</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">📸</span>
+          <h3>Photography</h3>
+          <p>Professional photography for events, products, and more.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2>Contact Us</h2>
+      <form class="contact-form">
+        <label for="name">Name:</label> 
+        <input type="text" id="name" name="name" required placeholder="Your Name" autocomplete="name">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required placeholder="Your Email" autocomplete="email">
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required placeholder="How can we help you?"></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Creative Studio</p>
+    <nav>
+      <a href="#" title="Instagram">Instagram</a> |
+      <a href="#" title="X/Twitter">X</a> |
+      <a href="#" title="Facebook">Facebook</a>
+    </nav>
+  </footer>
+</body>
+</html>

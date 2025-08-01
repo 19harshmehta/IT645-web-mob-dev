@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="normalize.css">
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+  <main>
+    <h1>Registration Form</h1>
+    <form id="registerForm" autocomplete="on">
+      <fieldset>
+        <legend>Personal Information</legend>
+        
+        <label for="fullname">Full Name*</label>
+        <input type="text" id="fullname" name="fullname" required autofocus autocomplete="name" placeholder="e.g. Priya Sharma">
+
+        <label for="dob">Date of Birth*</label>
+        <input type="date" id="dob" name="dob" required min="1960-01-01" max="2023-12-31">
+
+        <label>Gender*</label>
+        <div style="display: flex;">
+          <input type="radio" id="genderM" name="gender" value="male" required>
+          <label for="genderM">Male</label>
+          <input type="radio" id="genderF" name="gender" value="female">
+          <label for="genderF">Female</label>
+          <input type="radio" id="genderO" name="gender" value="other">
+          <label for="genderO">Other</label>
+        </div>
+        
+        <label for="profilepic">Profile Picture</label>
+        <input type="file" id="profilepic" name="profilepic" accept="image/*">
+        
+        <label for="age">Age*</label>
+        <input type="number" name="age" id="age" required min="18" max="99" placeholder="18" autocomplete="off">
+      </fieldset>
+
+      <fieldset>
+        <legend>Contact Information</legend>
+        
+        <label for="email">Email*</label>
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@email.com">
+
+        <label for="phone">Phone Number*</label>
+        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="9876543210" autocomplete="tel">
+
+        <label for="website">Website/Portfolio</label>
+        <input type="url" id="website" name="website" placeholder="https://yourportfolio.com">
+
+        <label for="preferredTime">Preferred Time to Contact</label>
+        <input type="time" id="preferredTime" name="preferredTime">
+
+        <label for="searchSkills">Skills (Search)</label>
+        <input type="search" id="searchSkills" name="skills" list="skills-list" placeholder="e.g. HTML">
+        <datalist id="skills-list">
+          <option value="HTML">
+          <option value="CSS">
+          <option value="JavaScript">
+          <option value="Python">
+          <option value="Java">
+        </datalist>
+      </fieldset>
+      
+      <fieldset>
+        <legend>Account Setup</legend>
+        
+        <label for="password">Password*</label>
+        <input type="password" name="password" id="password" required minlength="6" maxlength="20" placeholder="6-20 characters" 
+          pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}" autocomplete="new-password" oninput="checkStrength()">
+
+        <meter id="passwordMeter" min="0" max="4" value="0" low="2" high="3" optimum="4" style="width:100%"></meter>
+        <span id="passwordStrengthMsg"></span>
+        
+        <label for="confirmpwd">Confirm Password*</label>
+        <input type="password" name="confirmpwd" id="confirmpwd" required minlength="6" maxlength="20" placeholder="Retype Password" autocomplete="new-password">
+      </fieldset>
+      
+      <div class="agreement">
+        <input type="checkbox" id="agree" name="agree" required>
+        <label for="agree">I agree to the Terms & Conditions*</label>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+  </main>
+  
+  <script>
+    // Password strength meter
+    function checkStrength() {
+      var pwd = document.getElementById('password').value;
+      var meter = document.getElementById('passwordMeter');
+      var msg = document.getElementById('passwordStrengthMsg');
+      let score = 0;
+      if (pwd.length >= 6) score++;
+      if (/[a-z]/.test(pwd)) score++;
+      if (/[A-Z]/.test(pwd)) score++;
+      if (/\d/.test(pwd)) score++;
+      meter.value = score;
+      msg.textContent = score === 4 ? 'Strong password' : 
+                        score === 3 ? 'Good' :
+                        score <= 2 && pwd.length > 0 ? 'Weak' : '';
+    }
+
+    
+    document.getElementById('registerForm').onsubmit = function(e) {
+      var pwd = document.getElementById('password').value;
+      var cpwd = document.getElementById('confirmpwd').value;
+      if (pwd !== cpwd) {
+        alert('Password and Confirm Password must match.');
+        document.getElementById('confirmpwd').focus();
+        e.preventDefault();
+        return false;
+      }
+      
+    };
+  </script>
+</body>
+</html>

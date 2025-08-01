@@ -1,0 +1,181 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f3fcff;
+  margin: 0;
+}
+
+main {
+  max-width: 520px;
+  margin: 2em auto;
+  padding: 2em 1.4em;
+  background: #fff;
+  border-radius: 1.2em;
+  box-shadow: 0 4px 22px rgba(25,45,120,0.10);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+}
+fieldset {
+  border: 1.5px solid #dee0ed;
+  border-radius: 0.7em;
+  padding: 1em 1.4em 1em 1.4em;
+  margin-bottom: 1.2em;
+  background: #f9fafb;
+}
+legend {
+  color: #263564;
+  font-weight: bold;
+  padding: 0 0.5em;
+  background: #eef2fa;
+  border-radius: 0.5em;
+}
+
+label {
+  display: block;
+  margin-top: 0.9em;
+  margin-bottom: 0.3em;
+  font-weight: 500;
+  color: #162651;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 0.7em 1em;
+  border: 1px solid #cfd4ee;
+  border-radius: 0.39em;
+  margin-bottom: 0.2em;
+  font-size: 1em;
+  transition: border 0.25s;
+  font-family: inherit;
+  background: #fff;
+}
+
+input:focus, textarea:focus {
+  border-color: #6e90fe;
+  outline: 0;
+}
+
+input[type="radio"] {
+  width: unset;
+  margin-right: 0.4em;
+  accent-color: #5481ff;
+}
+input[type="checkbox"] {
+  accent-color: #f79631;
+  margin-right: 0.5em;
+  width: unset;
+}
+.agreement {
+  margin-bottom: 2em;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1.2em;
+  justify-content: flex-end;
+}
+button[type="submit"], button[type="reset"] {
+  background: #263564;
+  color: #fff;
+  border: none;
+  padding: 0.85em 2em;
+  border-radius: 1.8em;
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5em;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  outline: none;
+}
+button[type="reset"] {
+  background: #e0e0e0;
+  color: #032269;
+}
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+  background: #ff6720;
+  color: #fff;
+}
+button[type="reset"]:hover,
+button[type="reset"]:focus {
+  background: #e7b655;
+  color: #263564;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  margin: 0.5em auto;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(to right, #53b1f5, #ffa031);
+  border-radius: 2em;
+}
+
+fieldset legend::first-letter {
+  font-size: 1.3em;
+  color: #ff6720;
+}
+
+.agreement label::before {
+  content: "📝 ";
+  font-size: 1.08em;
+}
+
+input:focus, textarea:focus, select:focus { 
+  border-color: #53b1f5;
+}
+a:visited { 
+  color: #d52e99;
+}
+button:active { 
+  background: #53b1f5;
+}
+input:required { 
+  background: #fdf2e3;
+}
+input:checked + label {
+  font-weight: bold;
+  color: #ff6720;
+}
+
+meter {
+  height: 0.8em;
+  margin-top: 0.2em;
+}
+#passwordStrengthMsg {
+  font-size: 0.98em;
+  margin-left: 0.7em;
+  color: #578f00;
+}
+
+/* Responsive design*/
+@media (max-width: 700px) {
+  main {
+    max-width: 99vw;
+    padding: 0.5em 0.2em;
+  }
+  fieldset {
+    padding-left: 0.6em;
+    padding-right: 0.7em;
+  }
+  .form-actions {
+    flex-direction: column;
+    gap: 0.3em;
+    align-items: stretch;
+  }
+}
+
+@media print {
+  body { background: #fff;}
+  main { box-shadow: none; }
+}
